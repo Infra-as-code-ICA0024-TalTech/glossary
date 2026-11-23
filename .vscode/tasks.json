@@ -1,50 +1,95 @@
+// Generated from the justfile by TALTECH/_tools/just2vscode.py: one task per recipe.
+// Ctrl+Shift+B (Cmd+Shift+B) lists them all. Change the justfile, then regenerate.
 {
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Glossary: Set up dependencies",
-      "detail": "Run once after cloning, or after pyproject.toml changes. Requires uv (https://docs.astral.sh/uv/) and internet access; uv installs Python 3.12+ if needed.",
-      "type": "process",
-      "command": "uv",
+      "label": "just help",
+      "detail": "List the recipes (default).",
+      "type": "shell",
+      "command": "just",
       "args": [
-        "sync"
+        "help"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
       },
       "problemMatcher": []
     },
     {
-      "type": "process",
-      "command": "uv",
+      "label": "just setup",
+      "detail": "Install the Python dependencies (uv sync).",
+      "type": "shell",
+      "command": "just",
+      "args": [
+        "setup"
+      ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": [],
-      "label": "Glossary: Convert all formats",
-      "args": [
-        "run",
-        "scripts/build.py"
-      ],
       "group": {
         "kind": "build",
         "isDefault": true
-      }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
     },
     {
-      "type": "process",
-      "command": "uv",
+      "label": "just build",
+      "detail": "Convert the glossary to all formats (HTML, PDF, Moodle XML).",
+      "type": "shell",
+      "command": "just",
+      "args": [
+        "build"
+      ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": [],
-      "label": "Glossary: Validate exports",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "just check",
+      "detail": "Check that the committed exports match the sources (what CI runs).",
+      "type": "shell",
+      "command": "just",
       "args": [
-        "run",
-        "scripts/build.py",
-        "--check"
+        "check"
       ],
-      "group": "test"
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
     }
   ]
 }

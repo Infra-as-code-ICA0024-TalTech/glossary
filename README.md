@@ -15,16 +15,18 @@ This repository owns the glossary source, formatting code, generated exports, an
 - [docs/validation.json](docs/validation.json): results of the local export checks, including terms per lecture.
 - [assets/](assets): the eXtreme Automation (XA) logo inlined into the HTML, and the PT Sans and JetBrains Mono fonts embedded into the PDF, each with its SIL Open Font License (`OFL.txt`).
 
-## Build with VS Code
+## Build
 
-Open this repository folder and choose **Terminal > Run Task**:
+The `justfile` holds the commands, and every recipe is also a VS Code task: **Terminal >
+Run Build Task** (Ctrl+Shift+B / Cmd+Shift+B) lists them. Needs [just](https://just.systems) (`brew install just`, `winget install Casey.Just`) and
+[uv](https://docs.astral.sh/uv/).
 
-1. Run **Glossary: Set up dependencies** once after cloning, and after dependency changes. It runs `uv sync`, which creates `.venv` and installs the pinned dependencies from `uv.lock`. [uv](https://docs.astral.sh/uv/) and internet access are required for setup; uv installs Python 3.12+ if it is missing.
+1. `just setup` once after cloning, and after dependency changes (`uv sync`: creates `.venv` from `uv.lock`; uv installs Python 3.12+ if missing).
 2. Edit `source/Glossary.md`.
-3. Run **Glossary: Convert all formats** to generate HTML, PDF, and Moodle XML. This is also the default build task.
-4. Run **Glossary: Validate exports** to check the existing outputs without rebuilding them.
+3. `just build` generates HTML, PDF and Moodle XML.
+4. `just check` checks the existing outputs without rebuilding them (what CI runs).
 
-Tasks support macOS/Linux and Windows. The same uv commands work on Windows. Conversion runs through `uv run`, which uses the repository's own `.venv`.
+The same commands work on macOS, Linux and Windows.
 
 ## Build from the command line
 
