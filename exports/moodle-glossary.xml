@@ -2,7 +2,7 @@
 <GLOSSARY>
   <INFO>
     <NAME>ICA0024 Concept glossary</NAME>
-    <INTRO>&lt;p&gt;A study reference for Lectures 1-9. Terms explain the principles used in the questionnaires, without requiring product-specific syntax. Entries are grouped by the lecture that first explains them and ordered alphabetically within each group. A concept that returns in a later lecture is defined only once; a term in &lt;em&gt;italics&lt;/em&gt; inside a definition refers to another entry.&lt;/p&gt;</INTRO>
+    <INTRO>&lt;p&gt;A study reference for Lectures 1-10. Terms explain the principles used in the questionnaires, without requiring product-specific syntax. Entries are grouped by the lecture that first explains them and ordered alphabetically within each group. A concept that returns in a later lecture is defined only once; a term in &lt;em&gt;italics&lt;/em&gt; inside a definition refers to another entry.&lt;/p&gt;</INTRO>
     <INTROFORMAT>1</INTROFORMAT>
     <ALLOWDUPLICATEDENTRIES>0</ALLOWDUPLICATEDENTRIES>
     <DISPLAYFORMAT>dictionary</DISPLAYFORMAT>
@@ -1963,6 +1963,198 @@
         <CATEGORIES>
           <CATEGORY>
             <NAME>Lecture 9: GitOps, pipelines and team workflows</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Container group</CONCEPT>
+        <DEFINITION>&lt;p&gt;The smallest unit that a container cluster runs, called a pod in Kubernetes: one or more containers that are scheduled and started together. On such a cluster an application can run only as containers inside these groups, so it must first be packaged as a &lt;em&gt;container image&lt;/em&gt;. A group is one object type in the cluster API and is usually created by a higher-level object rather than directly.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Control plane</CONCEPT>
+        <DEFINITION>&lt;p&gt;The management layer of a platform that accepts requests through an API, validates them, stores the &lt;em&gt;desired state&lt;/em&gt; together with the reported &lt;em&gt;actual state&lt;/em&gt;, and drives the machines that do the work. Cloud providers run internal control planes for their own services; a container cluster exposes its control plane and lets it be extended. Clients never configure the worker machines directly, which adds a layer that direct server configuration does not have.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Control plane as a database</CONCEPT>
+        <DEFINITION>&lt;p&gt;A way of understanding a container cluster: API operations such as create, apply, get, and delete resemble SQL statements, admission hooks that block or change incoming objects resemble triggers, object types resemble tables, and controllers are the applications that connect the stored records to the outside world (see &lt;em&gt;Object controller&lt;/em&gt;). The model explains why one API can manage very different resources. As in a database, storing a record only records an intention; a controller must still do the work.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Manifest</CONCEPT>
+        <DEFINITION>&lt;p&gt;A declarative description of one object for a container cluster, such as a deployment, a service, a volume claim, or a set of settings, usually written in YAML and kept in version control. It is sent to the cluster API, where it becomes part of the &lt;em&gt;desired state&lt;/em&gt;. One manifest can lead to several objects, because controllers create the objects that it implies (see &lt;em&gt;Object controller&lt;/em&gt;).&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Manifest package</CONCEPT>
+        <DEFINITION>&lt;p&gt;A versioned bundle of manifests with configurable values, often called a chart, that deploys an application or component into a container cluster as one unit. It plays a role similar to a module or a &lt;em&gt;reusable configuration unit&lt;/em&gt; for other tools. A GitOps agent can deploy a package from a repository or a package registry; like a module, the package hides its contents, so its templates and defaults still need to be understood.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Node agent</CONCEPT>
+        <DEFINITION>&lt;p&gt;The agent that runs on every worker machine of a container cluster and controls it: it asks the container engine to start the containers of each &lt;em&gt;container group&lt;/em&gt; assigned to the machine and reports their status back to the &lt;em&gt;control plane&lt;/em&gt;. Its reports provide the cluster's &lt;em&gt;actual state&lt;/em&gt;, such as running, stopped, or failing to start. Because every worker is built from the same image with the same agent, workers need little individual configuration.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Object controller</CONCEPT>
+        <DEFINITION>&lt;p&gt;Logic in the &lt;em&gt;control plane&lt;/em&gt; that fulfils the contract and life cycle of one object type by creating, changing, or deleting other objects or external resources. Built-in controllers turn a deployment into a replica set and the replica set into container groups, so one &lt;em&gt;manifest&lt;/em&gt; produces a graph of objects. Teams can write controllers for their own object types; unlike a &lt;em&gt;desired state controller&lt;/em&gt;, an object controller works from objects already stored in the cluster rather than from Git.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Operator</CONCEPT>
+        <DEFINITION>&lt;p&gt;A plug-in installed into a container cluster that adds custom object types, such as certificates, database clusters, backups, or message-queue topics, together with the controllers that manage them. It packages operational knowledge behind a declarative interface, much like a module or a &lt;em&gt;reusable configuration unit&lt;/em&gt;. Operators are written by people, so they need the same &lt;em&gt;module quality assessment&lt;/em&gt; as any &lt;em&gt;external module&lt;/em&gt;, and their users still need to understand what is being managed.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Pull request automation</CONCEPT>
+        <DEFINITION>&lt;p&gt;A service that watches pull requests, plans the proposed infrastructure change, and applies it when someone asks in a pull request comment, posting every plan and its output to the pull request. It locks a project while a plan is pending, so that two requests do not change the same infrastructure at once. The cloud credentials live only on that service, which turns &lt;em&gt;push-based delivery&lt;/em&gt; into a form of &lt;em&gt;pull-based delivery&lt;/em&gt;; changes pushed straight to a branch, without a &lt;em&gt;pull request&lt;/em&gt;, bypass it.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Role-based access control (RBAC)</CONCEPT>
+        <DEFINITION>&lt;p&gt;Permissions granted to roles and assigned to users or services, defining which actions they may perform on which objects. In a cluster's &lt;em&gt;control plane&lt;/em&gt; they can be scoped to namespaces, which are named groups of objects, so that a team may, for example, create storage buckets only in its own namespace; admission checks can add rules such as naming or region. Enforcing such rules in the control plane applies them to every client, instead of repeating them in each pipeline.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Universal control plane</CONCEPT>
+        <DEFINITION>&lt;p&gt;The view that the extensible &lt;em&gt;control plane&lt;/em&gt; of a container cluster can become a single interface for any infrastructure abstraction, from containers to cloud resources such as storage buckets or managed databases: a platform for platforms. Provider controllers call the cloud APIs, so creating or deleting an object creates or deletes the resource. It can replace some provisioning code in large organizations, but it adds a complex platform that someone must configure and understand.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
+            <USEDYNALINK>0</USEDYNALINK>
+          </CATEGORY>
+        </CATEGORIES>
+      </ENTRY>
+      <ENTRY>
+        <CONCEPT>Workload scheduler</CONCEPT>
+        <DEFINITION>&lt;p&gt;The &lt;em&gt;control plane&lt;/em&gt; component that decides which worker machine runs each new &lt;em&gt;container group&lt;/em&gt;. By default it prefers the least loaded machine, and its rules can be customized. It only places the workload; the &lt;em&gt;node agent&lt;/em&gt; on the chosen machine starts its containers.&lt;/p&gt;</DEFINITION>
+        <FORMAT>1</FORMAT>
+        <DEFINITIONTRUST>0</DEFINITIONTRUST>
+        <USEDYNALINK>0</USEDYNALINK>
+        <CASESENSITIVE>0</CASESENSITIVE>
+        <FULLMATCH>1</FULLMATCH>
+        <TEACHERENTRY>1</TEACHERENTRY>
+        <CATEGORIES>
+          <CATEGORY>
+            <NAME>Lecture 10: GitOps delivery and Kubernetes as a control plane</NAME>
             <USEDYNALINK>0</USEDYNALINK>
           </CATEGORY>
         </CATEGORIES>

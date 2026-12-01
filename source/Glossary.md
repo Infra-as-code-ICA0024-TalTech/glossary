@@ -1,6 +1,6 @@
 # ICA0024 Concept glossary
 
-A study reference for Lectures 1-9. Terms explain the principles used in the questionnaires, without requiring product-specific syntax. Entries are grouped by the lecture that first explains them and ordered alphabetically within each group. A concept that returns in a later lecture is defined only once; a term in *italics* inside a definition refers to another entry.
+A study reference for Lectures 1-10. Terms explain the principles used in the questionnaires, without requiring product-specific syntax. Entries are grouped by the lecture that first explains them and ordered alphabetically within each group. A concept that returns in a later lecture is defined only once; a term in *italics* inside a definition refers to another entry.
 
 ## Lecture 1: Infrastructure as Code concepts
 
@@ -507,3 +507,53 @@ The arrangement in which the team that owns a repository defines its structure, 
 ### Self-service interface
 
 A simple, documented way for other teams to make frequent changes themselves, such as editing structured data files in a repository or using a self-service portal. The internals can remain as complex as the owning team needs. Without automated checks behind it, self-service only moves risk to another team.
+
+## Lecture 10: GitOps delivery and Kubernetes as a control plane
+
+### Container group
+
+The smallest unit that a container cluster runs, called a pod in Kubernetes: one or more containers that are scheduled and started together. On such a cluster an application can run only as containers inside these groups, so it must first be packaged as a *container image*. A group is one object type in the cluster API and is usually created by a higher-level object rather than directly.
+
+### Control plane
+
+The management layer of a platform that accepts requests through an API, validates them, stores the *desired state* together with the reported *actual state*, and drives the machines that do the work. Cloud providers run internal control planes for their own services; a container cluster exposes its control plane and lets it be extended. Clients never configure the worker machines directly, which adds a layer that direct server configuration does not have.
+
+### Control plane as a database
+
+A way of understanding a container cluster: API operations such as create, apply, get, and delete resemble SQL statements, admission hooks that block or change incoming objects resemble triggers, object types resemble tables, and controllers are the applications that connect the stored records to the outside world (see *Object controller*). The model explains why one API can manage very different resources. As in a database, storing a record only records an intention; a controller must still do the work.
+
+### Manifest
+
+A declarative description of one object for a container cluster, such as a deployment, a service, a volume claim, or a set of settings, usually written in YAML and kept in version control. It is sent to the cluster API, where it becomes part of the *desired state*. One manifest can lead to several objects, because controllers create the objects that it implies (see *Object controller*).
+
+### Manifest package
+
+A versioned bundle of manifests with configurable values, often called a chart, that deploys an application or component into a container cluster as one unit. It plays a role similar to a module or a *reusable configuration unit* for other tools. A GitOps agent can deploy a package from a repository or a package registry; like a module, the package hides its contents, so its templates and defaults still need to be understood.
+
+### Node agent
+
+The agent that runs on every worker machine of a container cluster and controls it: it asks the container engine to start the containers of each *container group* assigned to the machine and reports their status back to the *control plane*. Its reports provide the cluster's *actual state*, such as running, stopped, or failing to start. Because every worker is built from the same image with the same agent, workers need little individual configuration.
+
+### Object controller
+
+Logic in the *control plane* that fulfils the contract and life cycle of one object type by creating, changing, or deleting other objects or external resources. Built-in controllers turn a deployment into a replica set and the replica set into container groups, so one *manifest* produces a graph of objects. Teams can write controllers for their own object types; unlike a *desired state controller*, an object controller works from objects already stored in the cluster rather than from Git.
+
+### Operator
+
+A plug-in installed into a container cluster that adds custom object types, such as certificates, database clusters, backups, or message-queue topics, together with the controllers that manage them. It packages operational knowledge behind a declarative interface, much like a module or a *reusable configuration unit*. Operators are written by people, so they need the same *module quality assessment* as any *external module*, and their users still need to understand what is being managed.
+
+### Pull request automation
+
+A service that watches pull requests, plans the proposed infrastructure change, and applies it when someone asks in a pull request comment, posting every plan and its output to the pull request. It locks a project while a plan is pending, so that two requests do not change the same infrastructure at once. The cloud credentials live only on that service, which turns *push-based delivery* into a form of *pull-based delivery*; changes pushed straight to a branch, without a *pull request*, bypass it.
+
+### Role-based access control (RBAC)
+
+Permissions granted to roles and assigned to users or services, defining which actions they may perform on which objects. In a cluster's *control plane* they can be scoped to namespaces, which are named groups of objects, so that a team may, for example, create storage buckets only in its own namespace; admission checks can add rules such as naming or region. Enforcing such rules in the control plane applies them to every client, instead of repeating them in each pipeline.
+
+### Universal control plane
+
+The view that the extensible *control plane* of a container cluster can become a single interface for any infrastructure abstraction, from containers to cloud resources such as storage buckets or managed databases: a platform for platforms. Provider controllers call the cloud APIs, so creating or deleting an object creates or deletes the resource. It can replace some provisioning code in large organizations, but it adds a complex platform that someone must configure and understand.
+
+### Workload scheduler
+
+The *control plane* component that decides which worker machine runs each new *container group*. By default it prefers the least loaded machine, and its rules can be customized. It only places the workload; the *node agent* on the chosen machine starts its containers.
