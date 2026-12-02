@@ -2,7 +2,7 @@
 
 Published on GitHub Pages: https://infra-as-code-ica0024-taltech.github.io/glossary/ (HTML, plus `glossary.pdf` and `moodle-glossary.xml`), rebuilt and validated on every push to `main`.
 
-An editable, tool-neutral study reference for Infrastructure as Code Lectures 1-10. The glossary contains **134 terms**, grouped by the lecture that first explains them and alphabetized within each group. Each build records the current term, lecture and PDF page counts in [docs/validation.json](docs/validation.json).
+An editable, tool-neutral study reference for Infrastructure as Code Lectures 1-11. The glossary contains **148 terms**, grouped by the lecture that first explains them and alphabetized within each group. Each build records the current term, lecture and PDF page counts in [docs/validation.json](docs/validation.json).
 
 This repository owns the glossary source, formatting code, generated exports, and VS Code tasks. The [questionnaires](https://github.com/Infra-as-code-ICA0024-TalTech/questionnaires) are maintained separately. Neither repository needs a checkout of the other to build.
 

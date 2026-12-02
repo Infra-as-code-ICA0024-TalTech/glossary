@@ -1,6 +1,6 @@
 # ICA0024 Concept glossary
 
-A study reference for Lectures 1-10. Terms explain the principles used in the questionnaires, without requiring product-specific syntax. Entries are grouped by the lecture that first explains them and ordered alphabetically within each group. A concept that returns in a later lecture is defined only once; a term in *italics* inside a definition refers to another entry.
+A study reference for Lectures 1-11. Terms explain the principles used in the questionnaires, without requiring product-specific syntax. Entries are grouped by the lecture that first explains them and ordered alphabetically within each group. A concept that returns in a later lecture is defined only once; a term in *italics* inside a definition refers to another entry.
 
 ## Lecture 1: Infrastructure as Code concepts
 
@@ -557,3 +557,61 @@ The view that the extensible *control plane* of a container cluster can become a
 ### Workload scheduler
 
 The *control plane* component that decides which worker machine runs each new *container group*. By default it prefers the least loaded machine, and its rules can be customized. It only places the workload; the *node agent* on the chosen machine starts its containers.
+
+## Lecture 11: Monitoring as code and service level objectives
+
+### Alert fatigue
+
+The state in which a team receives so many alerts, many of them false alarms about single components, that it starts to ignore them and misses the one signal that the system is degrading. Alerting on the disk, CPU, and memory of every server is a common cause, for example when a disk fills up during a normal weekly batch job. Fewer alerts on symptoms that users feel, such as a fast *burn rate*, help more than lower thresholds or more per-server rules.
+
+### Burn rate
+
+How fast a service spends its *error budget*, expressed as the observed error rate divided by the error rate that its objective allows. A burn rate of 1 uses up exactly the whole budget by the end of the objective's period; with a 30-day period, a burn rate of 14.4 spends 2% of the budget in one hour and all of it in about two days. Alerting on the burn rate rather than on a fixed error rate ties every alert to the objective (see *Multi-window burn-rate alert*).
+
+### Critical path monitoring
+
+Dashboards and alerts that show whether the system does what its users need, following everything a request depends on, such as the database connection, at the level of the whole system rather than of individual servers. If customers report an outage before any dashboard turns red, the monitoring has missed the critical path. Per-server metrics remain useful for finding the cause once a symptom is visible.
+
+### Dashboard as code
+
+A dashboard kept in version control as its JSON definition, or generated from a general-purpose language whose functions build the same panels and queries for several services or repositories; an application of *everything as code*. It is often designed in the dashboard tool first and then exported, and it is delivered with the application, because only people who know the business logic can define business metrics such as orders or revenue. Changes made only in the tool are lost on the next deployment.
+
+### Error budget
+
+The share of requests or time that may fail within the period of a *service level objective (SLO)*: an objective of 99.5% good requests over 30 days leaves 0.5% of them, roughly 3.6 hours of full outage. Errors will happen, so the team may spend the budget on releases and experiments while it lasts; once it is spent, feature work stops and the team focuses on reliability. The budget is judged over the whole period, not reset every day.
+
+### Metrics exposure
+
+Making an application or component publish measurements about itself, usually through a library of its framework on an extra HTTP endpoint, from which a metrics server or collector gathers them. Open standards such as OpenTelemetry define how metrics, logs, and traces are exposed and collected. Nothing can be monitored without it, and choosing which metrics to expose is the developer's responsibility.
+
+### Multi-window burn-rate alert
+
+An alert on the *burn rate* that fires only when both a long and a short window exceed the same threshold. For a 30-day objective the usual values page someone at a burn rate of 14.4 over one hour (with a five-minute short window) or 6 over six hours (30 minutes), and open a ticket at 3 over one day (two hours) or 1 over three days (six hours). The long window confirms that a real share of the budget is gone, and the short window lets the alert stop soon after the problem is fixed.
+
+### Push gateway
+
+A component that accepts metrics pushed by short-lived batch or scheduled jobs, which may finish before a metrics server collects them from an endpoint. The server collects the metrics from the gateway instead, so they end up in the same store as all others. It reverses the usual flow only for such jobs; long-running services should rely on their own *metrics exposure*.
+
+### RED method
+
+A way of monitoring a request-driven service through three metrics: the rate of requests, the errors among them, and their duration. It shows how users experience the service: how busy it is, how many requests fail, and how long users wait. What counts as an error depends on the view; for a web service usually only server errors (5xx) count, because invalid client requests are not failures of the service.
+
+### Service level agreement (SLA)
+
+A contract with a customer about the reliability of a service, with consequences such as a refund if it is missed. Each additional nine of availability needs more automation, redundancy, and self-healing: 99.999% allows only about five minutes of downtime a year and is rarely worth its cost, while two or three nines are reasonable for most systems. The internal *service level objective (SLO)* is set stricter than the agreement, so that the team can react before the contract is broken.
+
+### Service level indicator (SLI)
+
+A measurement of how well a service works for its users, usually good events divided by all events, such as the share of requests answered without a server error or within 300 ms. It is derived from metrics that the service already exposes, such as those of the *RED method*. Different components and user journeys can have different indicators.
+
+### Service level objective (SLO)
+
+A target for a *service level indicator (SLI)* over a long period, such as 99.5% good requests over 30 days. It is an internal goal rather than a contract, so missing it is not a breach but a signal to switch to reliability work (see *Error budget*). Like dashboards, an objective can be kept as code: tools generate the matching recording rules, which precompute the indicator, and the alert rules from a short specification.
+
+### Time-series database
+
+A store optimized for metrics: each data point is a metric name, a value, a timestamp, and labels that describe its source, such as the host or route. A data point records what was measured at one moment and is never overwritten, so the store is optimized for writing once and reading many times, usually in aggregated form, for example as a per-second rate or a sum per node. Prometheus is a widely used example, especially with container clusters.
+
+### USE method
+
+A way of examining each resource, such as CPU, memory, a worker pool, or a database connection pool, through its utilization, saturation, and errors: how busy it is, how much work waits because it is full, and which errors it shows. A full connection pool, for example, makes requests wait even while the CPU is idle. The *RED method* shows that users suffer; the USE method helps find which resource is the cause, and together they cover the four golden signals of latency, traffic, errors, and saturation.

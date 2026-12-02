@@ -1,7 +1,7 @@
 {
-  "terms": 134,
-  "lectures": 10,
-  "pdf_pages": 16,
+  "terms": 148,
+  "lectures": 11,
+  "pdf_pages": 18,
   "terms_per_lecture": {
     "Lecture 1": 17,
     "Lecture 2": 16,
@@ -12,7 +12,8 @@
     "Lecture 7": 12,
     "Lecture 8": 12,
     "Lecture 9": 12,
-    "Lecture 10": 12
+    "Lecture 10": 12,
+    "Lecture 11": 14
   },
   "moodle_live_import_tested": false
 }
