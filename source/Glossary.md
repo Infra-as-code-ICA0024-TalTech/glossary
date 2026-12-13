@@ -1,6 +1,6 @@
 # ICA0024 Concept glossary
 
-A study reference for Lectures 1-11. Terms explain the principles used in the questionnaires, without requiring product-specific syntax. Entries are grouped by the lecture that first explains them and ordered alphabetically within each group. A concept that returns in a later lecture is defined only once; a term in *italics* inside a definition refers to another entry.
+A study reference for Lectures 1-12. Terms explain the principles used in the questionnaires, without requiring product-specific syntax. Entries are grouped by the lecture that first explains them and ordered alphabetically within each group. A concept that returns in a later lecture is defined only once; a term in *italics* inside a definition refers to another entry.
 
 ## Lecture 1: Infrastructure as Code concepts
 
@@ -248,7 +248,7 @@ Stopping a resource that seems unused and waiting to see whether anyone or anyth
 
 ### Secrets outside version control
 
-Keeping private keys, passwords, and tokens out of committed code, for example by excluding them with an ignore file and supplying them from a protected store when needed. Deleting a committed secret in a later change does not remove it from the repository history, so an exposed secret must be replaced. Committed secrets are usually the first issue a security review flags.
+Keeping private keys, passwords, and tokens out of committed code, for example by excluding them with an ignore file and supplying them from a protected store when needed. Deleting a committed secret in a later change does not remove it from the repository history; the history can be rewritten and force-pushed, but copies may already exist, so an exposed secret must be replaced. Committed secrets are usually the first issue a security review flags.
 
 ### State-aware operation
 
@@ -510,6 +510,10 @@ A simple, documented way for other teams to make frequent changes themselves, su
 
 ## Lecture 10: GitOps delivery and Kubernetes as a control plane
 
+### Cluster API server
+
+The HTTP API of a container cluster's *control plane*, through which every client, such as a command-line tool, a GitOps agent, or a controller, reads and changes objects. It validates each submitted object, runs admission checks, and stores valid objects as the *desired state* in the cluster's database. It does not start anything itself: the *workload scheduler*, the controllers, and the *node agent* watch the stored objects and do the work (see *Object controller*).
+
 ### Container group
 
 The smallest unit that a container cluster runs, called a pod in Kubernetes: one or more containers that are scheduled and started together. On such a cluster an application can run only as containers inside these groups, so it must first be packaged as a *container image*. A group is one object type in the cluster API and is usually created by a higher-level object rather than directly.
@@ -584,6 +588,10 @@ The share of requests or time that may fail within the period of a *service leve
 
 Making an application or component publish measurements about itself, usually through a library of its framework on an extra HTTP endpoint, from which a metrics server or collector gathers them. Open standards such as OpenTelemetry define how metrics, logs, and traces are exposed and collected. Nothing can be monitored without it, and choosing which metrics to expose is the developer's responsibility.
 
+### Metrics query language
+
+A query language for a *time-series database*, comparable to SQL for metrics; PromQL is a widely used example. Many raw metrics are counters that only grow, such as total CPU seconds or total requests, so queries turn them into per-second rates, filter series by their labels, and aggregate them, for example as busy CPU time per node. Dashboards and alerts are built from such queries, and a query can only use metrics that something exposes (see *Metrics exposure*).
+
 ### Multi-window burn-rate alert
 
 An alert on the *burn rate* that fires only when both a long and a short window exceed the same threshold. For a 30-day objective the usual values page someone at a burn rate of 14.4 over one hour (with a five-minute short window) or 6 over six hours (30 minutes), and open a ticket at 3 over one day (two hours) or 1 over three days (six hours). The long window confirms that a real share of the budget is gone, and the short window lets the alert stop soon after the problem is fixed.
@@ -615,3 +623,65 @@ A store optimized for metrics: each data point is a metric name, a value, a time
 ### USE method
 
 A way of examining each resource, such as CPU, memory, a worker pool, or a database connection pool, through its utilization, saturation, and errors: how busy it is, how much work waits because it is full, and which errors it shows. A full connection pool, for example, makes requests wait even while the CPU is idle. The *RED method* shows that users suffer; the USE method helps find which resource is the cause, and together they cover the four golden signals of latency, traffic, errors, and saturation.
+
+## Lecture 12: Policy and security as code
+
+### Admission policy
+
+A *runtime policy* that a container cluster's *control plane* evaluates when an object is created or changed, before it is stored, so that it can reject the object, report it, or add missing settings. Policy engines such as Kyverno or OPA Gatekeeper add these checks, for example forbidding containers that run as root. Unlike checks in one repository's pipeline, an admission policy applies to every client of the cluster, including changes made by hand.
+
+### Built-in and custom checks
+
+Policy tools often ship a large library of built-in checks for many code formats and well-known mistakes, which makes them close to a *linter* but focused on security and misconfiguration. Custom checks encode what no general library knows, such as the team's conventions, cost limits like approved instance sizes, and lessons from past incidents, so that people and AI assistants do not repeat the same mistake; they can combine several attributes or define exceptions. Built-in checks that do not fit the context, for example one that would force paying for cross-region replication, are skipped deliberately in the tool's configuration.
+
+### Deny rule
+
+A policy rule that describes a forbidden pattern in the input and returns a message about it, for example "containers must not run as root" for a deployment that does not prevent it. Any returned message fails the check, while a warning rule reports a problem without failing. A useful message names the resource and says how to fix it.
+
+### Encrypted secrets in version control
+
+Keeping secrets in the repository only in encrypted form, so that changes to them are versioned and reviewed like other code while only people or systems with access to the key can decrypt them. Tools such as SOPS encrypt the values with keys held in a key management service or a vault. It is a simple option for small projects; access to the key becomes the real protection, and a *secrets management service* is the usual alternative for larger setups.
+
+### Least privilege
+
+Granting an identity only the specific actions on the specific resources that it needs, and nothing else. A permission that allows every action on a resource means that a leaked token can do anything with it, including deleting it, so a policy can reject wildcard actions in access policies. It applies to people as well as to *workload permissions*, and narrow permissions take more care to define and maintain.
+
+### Mutable image tag
+
+An image tag such as "latest", or no tag at all, whose content can change after the deployment is written. A cluster can then pull a different image without any change in code: an untested build from another environment, or a malicious one pushed to a compromised *container registry*. Policies therefore flag such tags and require a fixed version or content digest, in the same spirit as *version pinning*.
+
+### Network policy
+
+A declarative firewall between applications in a container cluster, defined as an object in a *manifest* next to the application's other objects and enforced by the cluster's network layer. It shows that some policies are part of the infrastructure code itself, like a cloud security group or a storage bucket's access policy in provisioning code. Such policies take effect at run time, while *static analysis* can check that they were written as intended.
+
+### Plan-time policy check
+
+Running policy rules against the *execution plan* exported as structured data, such as JSON, rather than against the source files. The plan contains what reading the code alone cannot show: the values of variables, defaults merged in from elsewhere, and the region the provider will use. It needs a plan, so it runs in the pipeline before apply, and like any static check it does not see changes made outside the code.
+
+### Policy engine
+
+A tool that evaluates rules written in a policy language against structured input, such as an execution plan, recorded state, or cluster manifests, and reports the rules that fail. Open Policy Agent with its Rego language is a widely used example, and tools such as conftest run its rules against files. Because the rules describe a data model rather than one tool, the same language can check code statically in a pipeline and enforce rules at run time in a cluster or cloud (see *Admission policy*).
+
+### Policy package
+
+A versioned set of policy rules that is distributed and reused across many repositories, in the same way as modules or roles are for infrastructure code. A security or compliance team can make a package mandatory, so that commit hooks and pipelines across the organization give the same feedback for the same mistake. The benefit grows with the number of projects: for one small project a shared package can be overkill, while for hundreds it may be the only practical way to know where compliance stands.
+
+### Policy test
+
+A *unit test* for a policy, often written in the same policy language, that feeds the rule a deliberately bad input that it must reject and a good input that it must accept. Policies are code and can be wrong: a rule that never fires gives false confidence, and one that fires on everything blocks every change. Unlike much infrastructure code, policy logic is easy to test in isolation, and the tests matter most before a rule is shared with many repositories (see *Policy package*).
+
+### Pre-commit hook
+
+A script that Git runs before a commit is recorded, which can format code, run policy tests, and block a commit that contains a secret. It gives the fastest feedback and keeps a secret out of the history altogether, but it is installed on each developer's machine and can be skipped. The same checks therefore also run in the *CI/CD pipeline*, which becomes a gate that cannot be bypassed once merging requires it to pass.
+
+### Runtime policy
+
+A rule enforced by an engine in the running system at the moment someone tries a forbidden action, such as a firewall rule, a cloud security group, an identity and access policy, or *role-based access control (RBAC)* in a cluster. The rule itself is usually defined as code, but it takes effect only where it is enforced. It also catches changes that never went through a repository's checks, such as a manual change in a console or another team's pipeline.
+
+### Secret scanning
+
+Searching the working files and the whole Git history for keys, passwords, tokens, and certificates by matching known patterns. It runs in a *pre-commit hook* to stop a secret before it is committed and in the pipeline to catch what slipped through; Gitleaks and its successor Betterleaks are examples. A finding in the history means that the secret is already exposed and must be rotated (see *Secrets outside version control*).
+
+### Static analysis
+
+Checking code only by reading it, on a laptop, in a commit hook, or in a pipeline, without deploying or running anything. It finds policy violations, formatting problems, and security mistakes such as a storage bucket open to the public before they reach infrastructure; a *linter* is one kind of static analysis tool. It sees only the code and its inputs, so problems that appear when components from different teams and vendors meet in the running system need a *runtime policy*.
